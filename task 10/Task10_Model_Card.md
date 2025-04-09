@@ -108,6 +108,14 @@ The model was trained on the internal `Week7_datasetV2`, consisting of English s
 - Validation: 8% + 15% (reallocated from test)
 - Test: 20% (two sets: original and corrected)
 
+## Language and Cultural Representation
+
+Although the model is intended to classify Polish-language utterances (via English translation), the training data itself was drawn from a much broader linguistic base. The final dataset used for training (Week7_datasetV2) was compiled from multiple group contributions and includes content originally in French, German, Dutch, Bulgarian, Romanian, Russian, Hungarian, Polish, Arabic, and English. All source utterances were transcribed from real-world spoken media, including reality TV and YouTube videos. These were later translated into English by their respective groups for use in their own test sets, we repurposed them as training data to enrich diversity and generalizability.
+
+This translation-centric preprocessing approach introduces both opportunities and limitations. While it broadens cultural context and helps avoid overfitting to a single linguistic style, it may also strip away some language-specific emotional subtleties. In practice, this means the model was trained on a diverse but monolingual (English) dataset, with cross-lingual emotional intent preserved only via translation.
+
+The test data, however, was derived exclusively from translated Polish speech, reflecting our actual target use case. This makes it possible to analyze cross-lingual generalization performance by comparing training on multilingual-translated data and evaluation on a single-language-translated test set.
+
 ---
 
 ## Performance Metrics and Evaluation
@@ -123,7 +131,7 @@ Model performance was rigorously evaluated using accuracy, precision, recall, an
 
 This improved F1 on `test_ad.csv` is notable, given that 137 of the corrected labels had been correctly predicted by the model, suggesting that the original labels underestimated model accuracy.
 
-Confusion matrix analysis ([see full error analysis](https://github.com/BredaUniversityADSAI/2024-25c-fai2-adsai-group-group22_y2c/blob/main/task%208/Task8_Error_Analysis.ipynb)) showed persistent issues:
+Confusion matrix analysis ([see full error analysis](https://github.com/BredaUniversityADSAI/2024-25c-fai2-adsai-group-group22_y2c/blob/main/task%208/Task%208%20-%20Error%20Analysis.pdf)) showed persistent issues:
 
 - Surprise → Sadness (71 misclassifications)
 - Disgust → Anger (40 misclassifications)
