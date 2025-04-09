@@ -10,6 +10,8 @@ Throughout development, the model's behaviour was closely monitored via structur
 
 ## Architecture
 
+This model represents iteration v12 of the project’s development cycle. It reflects multiple rounds of tuning, evaluation, and explainability diagnostics. The final training run, logs, and configuration are documented in the ([training notebook](https://github.com/BredaUniversityADSAI/2024-25c-fai2-adsai-group-group22_y2c/blob/main/task%205/Transformer/task5_transformerV12.ipynb)). The resulting model checkpoint is publicly accessible for loading and inference via OneDrive checkpoint ([link](https://edubuas-my.sharepoint.com/:f:/g/personal/232079_buas_nl/EhXsvXuQLadFsAZhDZQUvE0B64do7DHxuo62gwG4wgg7og?e=o6fhfl)).
+
 The model utilizes the `roberta-base` architecture from Hugging Face, fine-tuned for multi-class emotion classification.
 
 The technical architecture includes:
